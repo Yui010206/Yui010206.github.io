@@ -120,7 +120,7 @@ export const researchPaperLinks = {
   PTP: 'https://noahfrahm.github.io/Prune-Then-Plan-project-page/',
   SRDF: 'https://arxiv.org/abs/2412.08467',
   MoPRL: 'https://ieeexplore.ieee.org/abstract/document/10185076',
-  VideoCoS: '/papers/VideoCoS.pdf',
+  VideoCoS: 'https://videocos.github.io/',
 } satisfies Record<string, string>
 
 export type ResearchPaperName = keyof typeof researchPaperLinks
@@ -515,14 +515,37 @@ export const internships: InternshipItem[] = [
   },
 ]
 
+export type Talk = {
+  date: string
+  venue: string
+  /** Hosting group or person, shown after the venue. */
+  host?: string
+  title?: string
+}
+
 export const serviceAndTalk = {
   talks: [
-    '2026.10: Invited talk at Johns Hopkins University (JHU).',
-    '2026.10: Invited talk at Google DeepMind.',
-    '2026.07: Invited talk at USTC.',
-    '2025.02: Invited talk at Twelve Labs.',
-    '2024.06: Invited talk at Google.',
-  ],
+    {
+      date: '2026.11',
+      venue: 'Johns Hopkins University (JHU)',
+      host: "Alan Yuille's group",
+      title: 'From Grounded Perception to Imagination in Multimodal Agents',
+    },
+    {
+      date: '2026.10',
+      venue: 'Google DeepMind',
+      host: 'Image-Video Understanding Group',
+      title: 'Getting the Evidence Right: Post-Training Video Reasoners with Visual Tools',
+    },
+    {
+      date: '2026.07',
+      venue: 'USTC',
+      host: "Junbin Xiao's group",
+      title: 'Adaptive Visual Intelligence: From Selective Perception to Reasoning and Action',
+    },
+    { date: '2025.02', venue: 'Twelve Labs' },
+    { date: '2024.06', venue: 'Google' },
+  ] satisfies Talk[],
   reviewing: [
     'Conference reviewer: CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AISTATS, ARR (ACL, EMNLP, CoNLL, NAACL, EACL), AAAI, IJCAI',
     'Journal reviewer: IEEE TPAMI, IEEE TCSVT, IEEE TNNLS, IEEE TMM',
@@ -540,8 +563,8 @@ const publicationSourceRaw: Omit<Publication, 'subtopics'>[] = [
     tags: ['World state', 'Code agent', 'Video reasoning', 'Video generation'],
     links: [
       { label: 'Paper', href: '/papers/VideoCoS.pdf' },
-      { label: 'Project', href: '' },
-      { label: 'Code', href: '' },
+      { label: 'Project', href: 'https://videocos.github.io/' },
+      { label: 'Code', href: 'https://github.com/Yui010206/VideoCoS-code' },
     ],
     image: '/projects/videocos.png',
     imageAlt: 'VideoCoS: executable world state for video reasoning and generation',
@@ -1102,20 +1125,37 @@ export type NewsItem = {
   venue?: string
   /** Remaining sentence (no leading colon). */
   text: string
+  /** Talk title, shown in italics after the sentence. */
+  title?: string
 }
 
 export const news: NewsItem[] = [
+  {
+    date: '2026.11',
+    venue: 'JHU',
+    text: "Invited talk at Alan Yuille's group.",
+    title: 'From Grounded Perception to Imagination in Multimodal Agents',
+  },
   {
     date: '2026.10',
     venue: 'arXiv',
     text:
       '4 new preprints on Ego2Act (benchmarking goal-directed manipulation in egocentric video generation), 3DCodeEdit (benchmarking instruction-guided 3D program editing), ImagiRep (rethinking visual imagination representations for spatial reasoning), and ImpasseBench (when coding agents should stop and escalate).',
   },
-  { date: '2026.10', venue: 'JHU', text: 'Invited talk.' },
-  { date: '2026.10', venue: 'Google DeepMind', text: 'Invited talk.' },
+  {
+    date: '2026.10',
+    venue: 'Google DeepMind',
+    text: 'Invited talk at the Image-Video Understanding Group.',
+    title: 'Getting the Evidence Right: Post-Training Video Reasoners with Visual Tools',
+  },
   { date: '2026.09', venue: 'NeurIPS 2026', text: '1 paper accepted.' },
   { date: '2026.08', venue: 'EMNLP 2026', text: '2 papers accepted (1 main, 1 findings).' },
-  { date: '2026.07', venue: 'USTC', text: 'Invited talk.' },
+  {
+    date: '2026.07',
+    venue: 'USTC',
+    text: "Invited talk at Junbin Xiao's group.",
+    title: 'Adaptive Visual Intelligence: From Selective Perception to Reasoning and Action',
+  },
   { date: '2026.07', venue: 'COLM 2026', text: '1 paper accepted.' },
   { date: '2026.06', venue: 'ECCV 2026', text: '1 paper accepted.' },
   { date: '2026.05', venue: 'Google DeepMind', text: 'Summer intern.' },

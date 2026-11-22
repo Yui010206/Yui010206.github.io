@@ -1302,6 +1302,20 @@ time {
   font-weight: 600;
 }
 
+.talk-host {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.talk-title {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
 .service {
   margin-top: 12px;
   display: grid;

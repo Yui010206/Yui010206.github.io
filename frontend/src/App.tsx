@@ -39,12 +39,6 @@ const topicCounts = Object.fromEntries([
   ...PUBLICATION_SUBTOPICS.map((t) => [t.id, allPublications.filter((p) => p.subtopics.includes(t.id)).length]),
 ]) as Record<PublicationSubtopicId | 'All', number>
 
-function parseTalkLine(line: string): { period: string; detail: string } {
-  const splitAt = line.indexOf(': ')
-  if (splitAt === -1) return { period: '', detail: line }
-  return { period: line.slice(0, splitAt), detail: line.slice(splitAt + 2) }
-}
-
 /** Prefer Paper URL for the title; otherwise Project; otherwise first link. */
 function publicationPrimaryHref(links: Publication['links']): string | undefined {
   const lower = (s: string) => s.toLowerCase()
@@ -556,7 +550,14 @@ export default function App() {
               <li key={`${item.date}-${item.venue ?? ''}-${item.text}`} className="news-item">
                 <time className="news-date">{item.date}</time>
                 <p className="news-text">
-                  {item.venue ? <strong>{item.venue}</strong> : null} {item.text}
+                  {item.venue ? <strong>{item.venue}</strong> : null}{' '}
+                  {item.title ? (
+                    <>
+                      {item.text.replace(/\.$/, '')}: <em>{item.title}</em>.
+                    </>
+                  ) : (
+                    item.text
+                  )}
                 </p>
               </li>
             ))}
@@ -737,15 +738,16 @@ export default function App() {
             <div>
               <h3 className="sub-heading">Invited talks</h3>
               <ul className="plain-list">
-                {serviceAndTalk.talks.map((talk) => {
-                  const { period, detail } = parseTalkLine(talk)
-                  return (
-                    <li key={talk}>
-                      <time>{period}</time>
-                      <span>{detail.replace(/^Invited talk at /, '').replace(/\.$/, '')}</span>
-                    </li>
-                  )
-                })}
+                {serviceAndTalk.talks.map((talk) => (
+                  <li key={`${talk.date}-${talk.venue}`}>
+                    <time>{talk.date}</time>
+                    <div>
+                      <span>{talk.venue}</span>
+                      {talk.host ? <p className="talk-host">{talk.host}</p> : null}
+                      {talk.title ? <p className="talk-title">{talk.title}</p> : null}
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
