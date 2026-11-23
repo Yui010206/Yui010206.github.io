@@ -1,4 +1,14 @@
-import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import type {
   ProfileLink,
   ProfileLinkVariant,
@@ -13,6 +23,7 @@ import {
   aboutParagraphs,
   researchPaperLinks,
   researchViews,
+  selectedResearchPapers,
   allPublications,
   education,
   heroFocus,
@@ -335,6 +346,15 @@ function ResearchInterests() {
     researchViews.findIndex((v) => v.id === viewId),
   )
   const view = researchViews[activeIndex]
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // A tip opens rightwards from its paper; flip it when that would run past the edge of the page.
+  useLayoutEffect(() => {
+    const edge = document.documentElement.clientWidth - 16
+    panelRef.current?.querySelectorAll<HTMLElement>('.paper-chips a.is-linked').forEach((chip) => {
+      chip.classList.toggle('tip-left', chip.getBoundingClientRect().left + 220 > edge)
+    })
+  }, [linked])
 
   const onSwitchKey = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
@@ -374,11 +394,24 @@ function ResearchInterests() {
           </button>
         ))}
       </div>
-      <div key={view.id} id="interest-panel" role="tabpanel" aria-labelledby={`interest-tab-${view.id}`}>
+      <div
+        key={view.id}
+        ref={panelRef}
+        id="interest-panel"
+        className="interest-panel"
+        role="tabpanel"
+        aria-labelledby={`interest-tab-${view.id}`}
+      >
         <p className="view-note">
           {view.note}{' '}
           <span className="view-note-hint">Hover a paper to see what it adds; every stage it belongs to lights up.</span>
         </p>
+        <div className="topic-legend">
+          <span aria-hidden>Stage</span>
+          <span aria-hidden>Research topic</span>
+          <span aria-hidden>Papers</span>
+          <span className="topic-legend-key">Selected work</span>
+        </div>
         <ol className="stages">
           {view.stages.map((stage, i) => (
             <li key={stage.id} className={`stage stage--${stage.id}`} style={{ '--i': i } as CSSProperties}>
@@ -400,11 +433,11 @@ function ResearchInterests() {
                         {part.label}
                       </p>
                     ) : null}
-                    <div className="stage-groups">
+                    <dl className="topic-list">
                       {part.groups.map((group) => (
-                        <div key={group.title}>
-                          <h4 className="stage-group-title">{group.title}</h4>
-                          <p className="paper-chips">
+                        <div key={group.title} className="topic-row">
+                          <dt className="topic-name">{group.title}</dt>
+                          <dd className="paper-chips">
                             {group.papers.map(([name, detail]) => (
                               <a
                                 key={name}
@@ -412,7 +445,12 @@ function ResearchInterests() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 data-tip={detail}
-                                className={name === linked ? 'is-linked' : undefined}
+                                aria-label={selectedResearchPapers.includes(name) ? `${name} (selected work)` : undefined}
+                                className={
+                                  [selectedResearchPapers.includes(name) && 'is-selected', name === linked && 'is-linked']
+                                    .filter(Boolean)
+                                    .join(' ') || undefined
+                                }
                                 onMouseEnter={() => setLinked(name)}
                                 onMouseLeave={() => setLinked(null)}
                                 onFocus={() => setLinked(name)}
@@ -421,10 +459,10 @@ function ResearchInterests() {
                                 {name}
                               </a>
                             ))}
-                          </p>
+                          </dd>
                         </div>
                       ))}
-                    </div>
+                    </dl>
                   </div>
                 ))}
               </div>

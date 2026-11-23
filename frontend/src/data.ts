@@ -1112,6 +1112,13 @@ const SELECTED_KEYWORDS: Record<(typeof SELECTED_WORK_TITLES)[number], string[]>
   ],
 }
 
+/** The same Selected Work papers by short name, drawn as filled tags in Research Interests. */
+export const selectedResearchPapers: ResearchPaperName[] = ['SeViLA', 'CREMA', 'VEGGIE', 'Ego2Web', 'AVIC', 'VideoCoS']
+
+if (selectedResearchPapers.length !== SELECTED_WORK_TITLES.length) {
+  throw new Error('selectedResearchPapers is out of step with SELECTED_WORK_TITLES')
+}
+
 export const selectedPublications: Publication[] = SELECTED_WORK_TITLES.map((title) => {
   const found = publicationSource.find((p) => p.title === title)
   if (!found) throw new Error(`Missing publication for selected work: ${title}`)

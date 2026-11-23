@@ -480,10 +480,54 @@ time {
   }
 }
 
-/* One row per stage, top to bottom in pipeline order: icon and name on the left, groups on the right. */
+/* A three-column table: stage, research topic, papers. Column widths are shared with the legend. */
+.interest-panel {
+  --stage-col: 250px;
+  --stage-gap: 36px;
+  --topic-col: 256px;
+  --topic-gap: 24px;
+}
+
+.topic-legend {
+  display: flex;
+  margin-top: 26px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topic-legend span:nth-child(1) {
+  width: calc(var(--stage-col) + var(--stage-gap));
+}
+
+.topic-legend span:nth-child(2) {
+  width: calc(var(--topic-col) + var(--topic-gap));
+}
+
+/* Key for the filled tags: a filled swatch, then its meaning. */
+.topic-legend-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.topic-legend-key::before {
+  content: '';
+  width: 22px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--navy);
+}
+
+/* One block per stage, top to bottom in pipeline order; each research topic is a row inside it. */
 .stages {
   list-style: none;
-  margin: 34px 0 0;
+  margin: 24px 0 0;
   padding: 0;
 }
 
@@ -492,11 +536,12 @@ time {
   --topic-ink: color-mix(in srgb, var(--topic) 84%, #000);
   --chip: color-mix(in srgb, var(--topic) 9%, var(--bg));
   --chip-on: color-mix(in srgb, var(--topic) 20%, var(--bg));
+  --chip-solid-ink: #fff;
   position: relative;
   display: grid;
-  grid-template-columns: 262px minmax(0, 1fr);
-  column-gap: 40px;
-  padding-bottom: 46px;
+  grid-template-columns: var(--stage-col) minmax(0, 1fr);
+  column-gap: var(--stage-gap);
+  padding-bottom: 34px;
   animation: stage-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
@@ -529,6 +574,7 @@ time {
     --topic-ink: var(--topic);
     --chip: color-mix(in srgb, var(--topic) 15%, var(--bg));
     --chip-on: color-mix(in srgb, var(--topic) 30%, var(--bg));
+    --chip-solid-ink: var(--bg);
   }
 
   .stage--perception,
@@ -627,17 +673,16 @@ time {
 
 .stage-body {
   display: grid;
-  gap: 30px;
+  gap: 20px;
   align-content: start;
-  padding-top: 3px;
 }
 
 .stage-part-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
-  font-size: 0.8rem;
+  margin: 4px 0 4px;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -657,30 +702,43 @@ time {
   background: color-mix(in srgb, var(--topic) 26%, var(--rule));
 }
 
-.stage-groups {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px 30px;
+.topic-list {
+  margin: 0;
 }
 
-.stage-group-title {
-  font-size: 0.86rem;
-  font-weight: 500;
+/* Topic on the left in plain ink, its papers on the right as tinted tags. */
+.topic-row {
+  display: grid;
+  grid-template-columns: var(--topic-col) minmax(0, 1fr);
+  column-gap: var(--topic-gap);
+  align-items: first baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.topic-row:first-child {
+  padding-top: 5px;
+  border-top: 0;
+}
+
+.topic-name {
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .paper-chips {
-  margin-top: 10px;
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 7px;
 }
 
 .paper-chips a {
   position: relative;
-  padding: 3px 12px;
-  font-size: 0.88rem;
+  padding: 2px 11px;
+  font-size: 0.86rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--topic-ink);
@@ -700,7 +758,22 @@ time {
   box-shadow: 0 0 0 1.5px var(--topic);
 }
 
-.paper-chips a:hover::after,
+/* Selected Work papers: filled instead of tinted. */
+.paper-chips a.is-selected {
+  font-weight: 600;
+  color: var(--chip-solid-ink);
+  background: var(--topic-ink);
+}
+
+.paper-chips a.is-selected:hover,
+.paper-chips a.is-selected.is-linked {
+  background: color-mix(in srgb, var(--topic-ink) 86%, var(--ink));
+}
+
+.paper-chips a.is-selected.is-linked {
+  box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3.5px var(--topic);
+}
+
 .paper-chips a.is-linked::after {
   content: attr(data-tip);
   position: absolute;
@@ -719,8 +792,7 @@ time {
   z-index: 5;
 }
 
-/* Last column: open the tip leftwards so it stays on the page. */
-.stage-groups > :nth-child(3n) .paper-chips a::after {
+.paper-chips a.tip-left::after {
   left: auto;
   right: 0;
 }
@@ -1518,23 +1590,11 @@ time {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .stage {
-    grid-template-columns: 224px minmax(0, 1fr);
-    column-gap: 30px;
-  }
-
-  .stage-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stage-groups > :nth-child(3n) .paper-chips a::after {
-    left: 0;
-    right: auto;
-  }
-
-  .stage-groups > :nth-child(2n) .paper-chips a::after {
-    left: auto;
-    right: 0;
+  .interest-panel {
+    --stage-col: 200px;
+    --stage-gap: 28px;
+    --topic-col: 196px;
+    --topic-gap: 20px;
   }
 }
 
@@ -1568,8 +1628,27 @@ time {
 
   .stage {
     grid-template-columns: 1fr;
-    row-gap: 20px;
-    padding-bottom: 38px;
+    row-gap: 14px;
+    padding-bottom: 32px;
+  }
+
+  .topic-legend {
+    margin-top: 16px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .topic-legend span[aria-hidden] {
+    display: none;
+  }
+
+  .topic-legend-key {
+    margin-left: 0;
+  }
+
+  .topic-row {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
   }
 
   .stages .stage::before,
@@ -1579,16 +1658,6 @@ time {
 
   .stage-head {
     align-items: center;
-  }
-
-  .stage-groups {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .stage-groups > :nth-child(n) .paper-chips a::after {
-    left: 0;
-    right: auto;
   }
 
   .view-switch-option {
