@@ -470,6 +470,8 @@ export const aboutLogos: Record<string, { src: string; alt: string }> = {
 
 /** Statement: sparse `**idea**` + `[[Paper]]` for abbreviations. */
 export const heroFocus = {
+  /** Archived: the text is kept here but the section is not shown. Set to false to bring it back. */
+  archived: true,
   title: 'Current Research statement',
   headline: 'A System-Level View of Multimodal Intelligence in Dynamic Environments',
   intro: {
@@ -1111,6 +1113,104 @@ const SELECTED_KEYWORDS: Record<(typeof SELECTED_WORK_TITLES)[number], string[]>
     'Reasoning + Generation',
   ],
 }
+
+export type RoomObjectId =
+  | 'tv'
+  | 'camera'
+  | 'record'
+  | 'board'
+  | 'calendar'
+  | 'globe'
+  | 'chess'
+  | 'easel'
+  | 'robot'
+  | 'computer'
+
+/**
+ * Objects in the interactive cabin, one per research topic of the capability view.
+ * `topic` must match a group title there; the thought bubble lists that group's papers.
+ * `blurb` is the hint shown on the object's button.
+ */
+export const roomObjects: { id: RoomObjectId; name: string; blurb: string; topic: string }[] = [
+  {
+    id: 'tv',
+    name: 'The TV',
+    blurb: 'Hours of footage, a handful of frames that matter. It skims a long video and keeps only those.',
+    topic: 'Long-Video Evidence Selection',
+  },
+  {
+    id: 'camera',
+    name: 'The camera',
+    blurb: 'It finds what the question is about and follows it, frame by frame, down to the pixel.',
+    topic: 'Spatio-Temporal & Pixel Grounding',
+  },
+  {
+    id: 'record',
+    name: 'The record player',
+    blurb: 'Not everything is a picture. Sound, depth, 3D and time are signals a model should take in too.',
+    topic: 'Any-Modality & 4D Perception',
+  },
+  {
+    id: 'board',
+    name: 'The pin board',
+    blurb: 'Clues from different moments, tied together until they add up to an answer.',
+    topic: 'Video Reasoning',
+  },
+  {
+    id: 'calendar',
+    name: 'The calendar',
+    blurb: 'A week of first-person video is a memory problem: what happened, when, and in which order.',
+    topic: 'Long-Horizon Memory & Narrative',
+  },
+  {
+    id: 'globe',
+    name: 'The snow globe',
+    blurb: 'Picture the room from where the camera never stood. Click it to see the floor plan.',
+    topic: 'Spatial Reasoning & Imagination',
+  },
+  {
+    id: 'chess',
+    name: 'The chess board',
+    blurb: 'Reasoning that others can follow and check, one move after another.',
+    topic: 'General & Faithful Reasoning',
+  },
+  {
+    id: 'easel',
+    name: 'The easel',
+    blurb: 'Add a tree, change the sky, take out the sun: a scene edited by instruction. Click it again for the next edit.',
+    topic: 'Video Generation & Editing',
+  },
+  {
+    id: 'robot',
+    name: 'The robot',
+    blurb: 'It plans a route through a real space, then drives it.',
+    topic: 'Embodied Navigation & World Simulation',
+  },
+  {
+    id: 'computer',
+    name: 'The computer',
+    blurb: 'Agents that click, type and write code to get a task done.',
+    topic: 'Web & Code Agents',
+  },
+]
+
+export type RoomResidentId = 'me' | 'dog'
+
+/** Who lives in the room. They are not research topics; clicking them only says hello. */
+export const roomResidents: { id: RoomResidentId; label: string; name: string; blurb: string }[] = [
+  {
+    id: 'me',
+    label: 'Shoubin',
+    name: 'That’s me',
+    blurb: 'Hi, I’m Shoubin. Everything else in this cabin is something I work on.',
+  },
+  {
+    id: 'dog',
+    label: 'Piepie',
+    name: 'Piepie',
+    blurb: 'Piepie, a black Shiba. Not a research topic, just a very good dog.',
+  },
+]
 
 /** The same Selected Work papers by short name, drawn as filled tags in Research Interests. */
 export const selectedResearchPapers: ResearchPaperName[] = ['SeViLA', 'CREMA', 'VEGGIE', 'Ego2Web', 'AVIC', 'VideoCoS']

@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/BlogPage.tsx","./src/SiteHeader.tsx","./src/blog-main.tsx","./src/blog-zh-main.tsx","./src/data.ts","./src/main.tsx","./src/vite-env.d.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/BlogPage.tsx","./src/ResearchIcon.tsx","./src/RoomDemo.tsx","./src/SiteHeader.tsx","./src/blog-main.tsx","./src/blog-zh-main.tsx","./src/data.ts","./src/main.tsx","./src/vite-env.d.ts","./src/room/scene.ts"],"version":"5.9.3"}

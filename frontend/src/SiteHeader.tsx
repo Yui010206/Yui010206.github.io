@@ -1,7 +1,7 @@
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
+  { id: 'interests', label: 'Research' },
   { id: 'news', label: 'News' },
-  { id: 'research', label: 'Research' },
   { id: 'publications', label: 'Publications' },
   { id: 'background', label: 'Background' },
 ] as const
