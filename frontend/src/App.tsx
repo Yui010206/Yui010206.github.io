@@ -526,7 +526,7 @@ export default function App() {
                   {item.venue ? <strong>{item.venue}</strong> : null}{' '}
                   {item.title ? (
                     <>
-                      {item.text.replace(/\.$/, '')}: <em>{item.title}</em>.
+                      {item.text.replace(/\.$/, '')}: <em>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</em>.
                     </>
                   ) : (
                     item.text

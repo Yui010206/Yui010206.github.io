@@ -1234,11 +1234,20 @@ export type NewsItem = {
   venue?: string
   /** Remaining sentence (no leading colon). */
   text: string
-  /** Talk title, shown in italics after the sentence. */
+  /** Talk or post title, shown in italics after the sentence. */
   title?: string
+  /** Where the title links to, if anywhere. */
+  href?: string
 }
 
 export const news: NewsItem[] = [
+  {
+    date: '2026.11',
+    venue: 'Blog',
+    text: 'New post.',
+    title: 'Use Code for Visual Reasoning at Pixel Space',
+    href: '/blog/use-code-for-visual-reasoning/',
+  },
   {
     date: '2026.11',
     venue: 'arXiv',
