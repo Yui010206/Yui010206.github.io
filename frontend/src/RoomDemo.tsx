@@ -30,11 +30,33 @@ const ROOM = roomObjects.map((object) => {
 const byId = Object.fromEntries(ROOM.map((o) => [o.id, o])) as Record<RoomObjectId, (typeof ROOM)[number]>
 
 /**
+ * The interactive demo, folded away until asked for: a banner with one button, which opens the cabin.
+ * Nothing 3D is loaded before that.
+ */
+export function RoomDemo() {
+  const [open, setOpen] = useState(false)
+  if (open) return <Room onClose={() => setOpen(false)} />
+  return (
+    <div className="room">
+      <button type="button" className="room-teaser" aria-expanded={false} onClick={() => setOpen(true)}>
+        <b className="room-teaser-text">My research, as a cabin in orbit</b>
+        <span className="room-teaser-go">
+          <svg viewBox="0 0 16 16" aria-hidden>
+            <path d="M4.5 2.8v10.4l8.5-5.2-8.5-5.2Z" fill="currentColor" />
+          </svg>
+          Open the interactive demo
+        </span>
+      </button>
+    </div>
+  )
+}
+
+/**
  * A small cabin in orbit whose objects stand for research topics. Click one and Shoubin walks over to it;
  * what he thinks (the topic and its papers) appears in a bubble over his head.
  * The scene loads when it nears the viewport.
  */
-export function RoomDemo() {
+function Room({ onClose }: { onClose: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const bubbleRef = useRef<HTMLDivElement>(null)
   const roomRef = useRef<RoomHandle | null>(null)
@@ -137,6 +159,10 @@ export function RoomDemo() {
             <p className="room-bubble-say">{resident.blurb}</p>
           ) : null}
         </div>
+
+        <button type="button" className="room-close" onClick={onClose}>
+          Hide the demo
+        </button>
       </div>
 
       <div className="room-objects" role="group" aria-label="Things in the cabin">

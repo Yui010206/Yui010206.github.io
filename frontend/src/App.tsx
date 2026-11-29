@@ -39,7 +39,8 @@ import {
 } from './data'
 
 const NEWS_PREVIEW_COUNT = 8
-const ARCHIVE_PREVIEW_YEARS = 2
+/** Papers shown in the full list before it is expanded. */
+const ARCHIVE_PREVIEW_COUNT = 3
 const RESEARCH_COLLAPSED_PARAS = 0
 
 const SUBTOPIC_SHORT = Object.fromEntries(PUBLICATION_SUBTOPICS.map((t) => [t.id, t.short])) as Record<
@@ -449,11 +450,16 @@ export default function App() {
     return [...map.entries()].sort((a, b) => b[0] - a[0])
   }, [activeSubtopic])
 
-  // Only the unfiltered list is long enough to collapse.
+  // Collapsed, the full list shows only its first few papers; picking a topic always shows that topic in full.
   const collapsed = activeSubtopic === 'All' && !archiveExpanded
-  const visibleYearGroups = collapsed ? yearGroups.slice(0, ARCHIVE_PREVIEW_YEARS) : yearGroups
-  const hiddenCount =
-    activeSubtopic === 'All' ? yearGroups.slice(ARCHIVE_PREVIEW_YEARS).reduce((n, [, pubs]) => n + pubs.length, 0) : 0
+  const publicationCount = yearGroups.reduce((n, [, pubs]) => n + pubs.length, 0)
+  const visibleYearGroups: typeof yearGroups = []
+  for (const [year, pubs] of yearGroups) {
+    const shown = visibleYearGroups.reduce((n, [, list]) => n + list.length, 0)
+    if (collapsed && shown >= ARCHIVE_PREVIEW_COUNT) break
+    visibleYearGroups.push([year, collapsed ? pubs.slice(0, ARCHIVE_PREVIEW_COUNT - shown) : pubs])
+  }
+  const hiddenCount = activeSubtopic === 'All' ? Math.max(0, publicationCount - ARCHIVE_PREVIEW_COUNT) : 0
 
   const researchParagraphs = researchExpanded
     ? heroFocus.paragraphs
@@ -662,8 +668,16 @@ export default function App() {
             ))}
           </div>
           {hiddenCount > 0 ? (
-            <button type="button" className="more-btn" onClick={() => setArchiveExpanded((v) => !v)}>
-              {archiveExpanded ? 'Show less' : `Earlier publications (${hiddenCount})`}
+            <button
+              type="button"
+              className="more-btn"
+              onClick={(event) => {
+                // Closing a long list would strand the reader far below it, so bring its top back into view.
+                if (archiveExpanded) event.currentTarget.parentElement?.querySelector('.archive')?.scrollIntoView()
+                setArchiveExpanded((v) => !v)
+              }}
+            >
+              {archiveExpanded ? 'Show less' : `Show all ${publicationCount} publications`}
             </button>
           ) : null}
         </Section>
