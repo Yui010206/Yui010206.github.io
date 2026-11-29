@@ -1239,6 +1239,11 @@ export type NewsItem = {
 export const news: NewsItem[] = [
   {
     date: '2026.11',
+    venue: 'arXiv',
+    text: '1 new preprint, VideoCoS: a video-to-code-to-video framework for real-to-sim-to-real video reasoning and generation.',
+  },
+  {
+    date: '2026.11',
     venue: 'JHU',
     text: "Invited talk at Alan Yuille's group.",
     title: 'From Grounded Perception to Imagination in Multimodal Agents',
