@@ -1,5 +1,7 @@
 import fromVideoPerceptionToAgentsBlog from './content/from_video_perception_to_agents_blog.md?raw'
 import fromVideoPerceptionToAgentsBlogZh from './content/from_video_perception_to_agents_blog.zh.md?raw'
+import useCodeForVisualReasoningBlog from './content/use_code_for_visual_reasoning.md?raw'
+import useCodeForVisualReasoningBlogZh from './content/use_code_for_visual_reasoning.zh.md?raw'
 
 export const PUBLICATION_SUBTOPICS = [
   { id: 'understanding', label: 'Multimodal Understanding & Reasoning', short: 'Understanding & Reasoning' },
@@ -1316,17 +1318,38 @@ export type BlogLang = 'en' | 'zh'
 export type BlogPost = {
   slug: string
   date: string
+  title: string
+  /** The post's page in each language it exists in. */
+  href: { en: string; zh?: string }
+  /** How the language switch names the Chinese version; it says who translated it. */
+  zhLabel?: string
   body: string
 }
 
 const blogPostBase = {
   slug: 'from-video-perception-to-agents',
   date: '2026.05',
+  href: { en: '/blog/', zh: '/blog/zh/' },
+  zhLabel: '中文（by GPT）',
 } as const
 
+const codeReasoningPost = {
+  slug: 'use-code-for-visual-reasoning',
+  date: '2026.11',
+  href: { en: '/blog/use-code-for-visual-reasoning/', zh: '/blog/use-code-for-visual-reasoning/zh/' },
+  zhLabel: '中文（by Claude）',
+} as const
+
+/** The first post of a language is the one its blog page (/blog/, /blog/zh/) shows. */
 export const blogPostsByLang: Record<BlogLang, BlogPost[]> = {
-  en: [{ ...blogPostBase, body: fromVideoPerceptionToAgentsBlog }],
-  zh: [{ ...blogPostBase, body: fromVideoPerceptionToAgentsBlogZh }],
+  en: [
+    { ...blogPostBase, title: 'Seven Years of Teaching Machines to Watch', body: fromVideoPerceptionToAgentsBlog },
+    { ...codeReasoningPost, title: 'Use Code for Visual Reasoning at Pixel Space', body: useCodeForVisualReasoningBlog },
+  ],
+  zh: [
+    { ...blogPostBase, title: '教机器看世界的七年', body: fromVideoPerceptionToAgentsBlogZh },
+    { ...codeReasoningPost, title: '用代码做像素空间的视觉推理', body: useCodeForVisualReasoningBlogZh },
+  ],
 }
 
 /** @deprecated Use blogPostsByLang */
