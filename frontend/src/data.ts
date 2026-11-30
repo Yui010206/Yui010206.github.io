@@ -566,7 +566,7 @@ const publicationSourceRaw: Omit<Publication, 'subtopics'>[] = [
       'Codifies a video once into an executable Blender scene program that agents query to reason and edit to generate.',
     tags: ['World state', 'Code agent', 'Video reasoning', 'Video generation'],
     links: [
-      { label: 'Paper', href: '/papers/VideoCoS.pdf' },
+      { label: 'Paper', href: 'https://arxiv.org/abs/2611.35375' },
       { label: 'Project', href: 'https://videocos.github.io/' },
       { label: 'Code', href: 'https://github.com/Yui010206/VideoCoS-code' },
     ],

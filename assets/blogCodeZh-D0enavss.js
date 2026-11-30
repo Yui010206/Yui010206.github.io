@@ -1,0 +1,1 @@
+import{t as o,j as e,R as r}from"./site-BZ5cW0P4.js";import{B as s}from"./BlogPage-CqZ3IYCF.js";import{a as t}from"./CodeReasoningFigures-BcYZ64XX.js";o.createRoot(document.getElementById("root")).render(e.jsx(r.StrictMode,{children:e.jsx(s,{lang:"zh",slug:"use-code-for-visual-reasoning",figures:t})}));
