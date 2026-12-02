@@ -498,6 +498,20 @@ export default function App() {
               </a>
             </p>
 
+            <p className="hero-notice">
+              <span className="hero-notice-icon" aria-hidden>
+                🚨
+              </span>
+              <span>
+                <strong>I am on the job market</strong>, looking for industry Research Scientist positions in Summer/Fall
+                2027. If you see a good fit and are interested in hiring, please reach out via{' '}
+                <a href="#contact" onClick={openEmail}>
+                  email
+                </a>
+                .
+              </span>
+            </p>
+
             <div className="hero-prose">
               {aboutParagraphs.map((paragraph, i) => (
                 <p key={i}>

@@ -214,8 +214,38 @@ time {
   color: var(--muted);
 }
 
+.hero-notice {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--award) 7%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--award) 28%, var(--rule));
+  border-left: 4px solid var(--award);
+  border-radius: 8px;
+}
+
+.hero-notice strong {
+  font-weight: 700;
+  color: var(--award);
+}
+
+.hero-notice a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-notice-icon {
+  flex: none;
+  line-height: 1.55;
+}
+
 .hero-prose {
-  margin-top: 24px;
+  margin-top: 20px;
   display: grid;
   gap: 14px;
   color: var(--ink-2);
