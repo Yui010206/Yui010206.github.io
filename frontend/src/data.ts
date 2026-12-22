@@ -457,7 +457,7 @@ export const researchViews: ResearchView[] = [
 export const aboutParagraphs = [
   `Hi, thanks for stopping by! I am now a final-year PhD student at MURGe-Lab (UNC-NLP Group) at the {{unc}} University of North Carolina, Chapel Hill, working with Prof. Mohit Bansal.`,
   `Prior to joining UNC, I completed my undergraduate studies at {{sjtu}} Shanghai Jiao Tong University (SJTU) in 2022. I also work at/with {{ibm}} MIT-IBM Watson AI Lab (2021), {{amazon}} Amazon (2023), {{adobe}} Adobe Research (2024), and {{deepmind}} Google DeepMind (2025, 2026) with many amazing collaborators.`,
-  `I work on multimodal and agentic AI, spanning long-context video understanding and reasoning, video/4D generation and world models, web and code agents, and RL for multimodal models.`,
+  `I work on long-context multimodal understanding and generation: finding the moments that matter in long videos, reasoning over them, and editing or generating videos and 4D scenes. Recently I have been turning videos into code (video → code → video), so that agents can read, edit and simulate an executable world state instead of raw pixels. I also build web and code agents grounded in what they see, and use RL and test-time scaling to make multimodal models reason more reliably.`,
 ]
 
 /** Inline org logos for About Me (`{{key}}` in aboutParagraphs). */
@@ -578,8 +578,8 @@ const publicationSourceRaw: Omit<Publication, 'subtopics'>[] = [
     title: 'Ego2Act: Evaluating Goal-Directed Manipulation in Egocentric Video Generation',
     authors:
       'Patrick Amadeus Irawan, Iskandar Muda Rizky Parlambang, Rava Maulana, Qinrong Cui, Erland Hilman Fuadi, Zayd M. K. Zuhri, Nanda Ryaas Absar, Ahmed Elshabrawy, Wilfried Ariel Mulyawan, Shoubin Yu, Yue Zhang, Mohit Bansal, Alham Fikri Aji',
-    venue: 'Preprint',
-    year: 2026,
+    venue: 'ICLR 2027',
+    year: 2027,
     summary:
       'Goal-directed benchmark of 2,640 egocentric videos across 110 real-world tasks testing whether video generation models can simulate multi-step hand-object manipulation; includes the reference-free Ego2ActJudge evaluator.',
     tags: ['Benchmark', 'Video generation'],
@@ -628,8 +628,8 @@ const publicationSourceRaw: Omit<Publication, 'subtopics'>[] = [
   {
     title: 'Knowing When to Stop: The Evidence-Action Gap in Coding Agents',
     authors: 'Tianyu Chen*, Xinran Zhao*, Vijay Viswanathan, Shoubin Yu, Mingyuan Zhou, Tongshuang Wu',
-    venue: 'Preprint',
-    year: 2026,
+    venue: 'ICLR 2027',
+    year: 2027,
     summary:
       'ImpasseBench: injects realistic environment blockers into repair tasks to measure when coding agents over-persist instead of escalating.',
     tags: ['Benchmark', 'Code agent'],
@@ -1241,6 +1241,7 @@ export type NewsItem = {
 }
 
 export const news: NewsItem[] = [
+  { date: '2026.12', venue: 'ICLR 2027', text: '2 papers accepted (Ego2Act and ImpasseBench).' },
   {
     date: '2026.11',
     venue: 'Blog',
