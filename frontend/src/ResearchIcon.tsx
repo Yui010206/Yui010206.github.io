@@ -1,20 +1,7 @@
 import type { ReactNode } from 'react'
 
-/** Small line icons for the Research section, keyed by view id, stage id, or part label. */
+/** Small line icons for the Research section, keyed by question or lifecycle stage id. */
 const RESEARCH_ICONS: Record<string, ReactNode> = {
-  capability: (
-    <>
-      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
-      <path d="M19 15.5v4M17 17.5h4" />
-    </>
-  ),
-  pipeline: (
-    <>
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      <path d="M6.5 10v4.5a3 3 0 0 0 3 3H14" />
-    </>
-  ),
   perception: (
     <>
       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
@@ -47,15 +34,8 @@ const RESEARCH_ICONS: Record<string, ReactNode> = {
     </>
   ),
   training: <path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11" />,
-  inference: (
-    <>
-      <path d="M4.5 18a9 9 0 1 1 15 0" />
-      <path d="m12 13 4-5" />
-      <circle cx="12" cy="13" r="1.2" />
-    </>
-  ),
-  Inference: <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z" />,
-  Evaluation: <path d="M5 20V10M12 20V4M19 20v-7" />,
+  inference: <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z" />,
+  evaluation: <path d="M5 20V10M12 20V4M19 20v-7" />,
 }
 
 export function ResearchIcon({ name }: { name: string }) {

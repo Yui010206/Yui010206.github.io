@@ -127,7 +127,7 @@ export const researchPaperLinks = {
 
 export type ResearchPaperName = keyof typeof researchPaperLinks
 
-/** A paper inside a group: `[name, what it contributes here]` (the second part shows on hover). */
+/** A paper inside a group: `[name, what it contributes here]` (shown on hover, and in the lifecycle list). */
 export type ResearchPaperRef = [ResearchPaperName, string]
 
 export type ResearchGroup = {
@@ -135,329 +135,286 @@ export type ResearchGroup = {
   papers: ResearchPaperRef[]
 }
 
-export type ResearchStage = {
+export type ResearchArea = {
   id: string
   title: string
   blurb: string
-  /** Usually one block of groups; several labelled blocks sit side by side in a wider column. */
-  parts: { label?: string; groups: ResearchGroup[] }[]
+  groups: ResearchGroup[]
 }
 
-export type ResearchView = {
-  id: 'capability' | 'pipeline'
-  label: string
-  /** Stage names shown under the label in the view switch. */
-  caption: string
-  /** One line under the switch on how papers are placed in this view. */
-  note: string
-  stages: ResearchStage[]
-}
-
-/** Research Interests: the same papers grouped two ways. A paper may sit in several stages. */
-export const researchViews: ResearchView[] = [
+/** Research Interests: one card per question in the About text. A paper may sit under more than one. */
+export const researchQuestions: ResearchArea[] = [
   {
-    id: 'capability',
-    label: 'By capability',
-    caption: 'Perception → Reasoning → Acting / Generating',
-    note: 'Each paper sits where its main contribution lies; a few bridge two stages.',
-    stages: [
+    id: 'perception',
+    title: 'Multimodal Perception',
+    blurb: 'Finding the right evidence in long, multimodal streams.',
+    groups: [
       {
-        id: 'perception',
-        title: 'Perception',
-        blurb: 'Finding the right evidence in long, multimodal streams.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Long-Video Evidence Selection',
-                papers: [
-                  ['SeViLA', 'Language-aware keyframe localization'],
-                  ['VideoTree', 'Hierarchical keyframe selection'],
-                  ['LLoVi', 'Long-range video via clip captions'],
-                ],
-              },
-              {
-                title: 'Spatio-Temporal & Pixel Grounding',
-                papers: [
-                  ['GroundMoRe', 'Pixel-level motion masks'],
-                  ['VisionCoach', 'Spatio-temporal grounding'],
-                  ['VEGGIE', 'Video grounding & reasoning segmentation'],
-                  ['MoPRL', 'Skeletal motion anomaly detection'],
-                ],
-              },
-              {
-                title: 'Any-Modality & 4D Perception',
-                papers: [
-                  ['CREMA', 'Flow, 3D, audio, thermal, touch'],
-                  ['4D-LRM', '4D reconstruction'],
-                ],
-              },
-            ],
-          },
+        title: 'Long-Video Evidence Selection',
+        papers: [
+          ['SeViLA', 'Language-aware keyframe localization'],
+          ['VideoTree', 'Hierarchical keyframe selection'],
+          ['LLoVi', 'Long-range video via clip captions'],
         ],
       },
       {
-        id: 'reasoning',
-        title: 'Reasoning',
-        blurb: 'Multi-step inference over time, space, and memory.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Video Reasoning',
-                papers: [
-                  ['STAR', 'Situated reasoning benchmark'],
-                  ['SciVideoBench', 'Scientific video reasoning'],
-                  ['Video-RTS', 'RL + test-time scaling'],
-                  ['STORM', 'Latent spatial-temporal reasoning'],
-                  ['VisionCoach', 'Grounded video reasoning, RL'],
-                  ['GroundMoRe', 'Causal, sequential, counterfactual questions'],
-                ],
-              },
-              {
-                title: 'Long-Horizon Memory & Narrative',
-                papers: [
-                  ['EgoMemReason', 'Week-long egocentric memory'],
-                  ['MF2', 'Long movie narrative understanding'],
-                ],
-              },
-              {
-                title: 'Spatial Reasoning & Imagination',
-                papers: [
-                  ['AVIC', 'World-model imagination, RL'],
-                  ['ImagiRep', 'Representations for imagined views'],
-                  ['VideoCoS', 'Queries an executable world state'],
-                ],
-              },
-              {
-                title: 'General & Faithful Reasoning',
-                papers: [
-                  ['MEXA', 'Multi-expert, any modality'],
-                  ['REMUL', 'Faithful chain-of-thought'],
-                ],
-              },
-            ],
-          },
+        title: 'Spatio-Temporal & Pixel Grounding',
+        papers: [
+          ['GroundMoRe', 'Pixel-level motion masks'],
+          ['VisionCoach', 'Spatio-temporal grounding'],
+          ['VEGGIE', 'Video grounding & reasoning segmentation'],
+          ['MoPRL', 'Skeletal motion anomaly detection'],
         ],
       },
       {
-        id: 'acting',
-        title: 'Acting / Generating',
-        blurb: 'Generating, editing, and acting in visual, embodied, and digital worlds.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Video Generation & Editing',
-                papers: [
-                  ['VEGGIE', 'Instructional video editing'],
-                  ['RACCooN', 'Remove, add, change video content'],
-                  ['IVA-0', 'Controllable image-to-video'],
-                  ['Video-MSG', 'Training-free T2V guidance'],
-                  ['SAFREE', 'Safe image & video generation'],
-                ],
-              },
-              {
-                title: 'Embodied Navigation & World Simulation',
-                papers: [
-                  ['SRDF', 'Language-guided navigation'],
-                  ['PTP', 'Embodied QA exploration'],
-                  ['Ego2Act', 'Goal-directed manipulation videos'],
-                  ['AVIC', 'Embodied navigation (R2R)'],
-                ],
-              },
-              {
-                title: 'Web & Code Agents',
-                papers: [
-                  ['VideoCoS', 'Code agent that edits and renders a scene program'],
-                  ['Ego2Web', 'Egocentric video → web agent'],
-                  ['3DCodeEdit', '3D program editing'],
-                  ['ImpasseBench', 'Coding agents knowing when to stop'],
-                ],
-              },
-            ],
-          },
+        title: 'Any-Modality & 4D Perception',
+        papers: [
+          ['CREMA', 'Flow, 3D, audio, thermal, touch'],
+          ['4D-LRM', '4D reconstruction'],
         ],
       },
     ],
   },
   {
-    id: 'pipeline',
-    label: 'By pipeline',
-    caption: 'Data → Model → Training → Inference & Evaluation',
-    note: 'Most papers contribute to several stages of the pipeline.',
-    stages: [
+    id: 'reasoning',
+    title: 'Long-Context Reasoning',
+    blurb: 'Multi-step inference over time, space, and memory.',
+    groups: [
       {
-        id: 'data',
-        title: 'Data',
-        blurb: 'What the model sees and learns from.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Structured Video Representation',
-                papers: [
-                  ['VideoCoS', 'Video codified into an executable scene program'],
-                  ['VideoTree', 'Query-adaptive keyframe tree'],
-                  ['LLoVi', 'Clip captions as LLM input'],
-                  ['RACCooN', 'Structured video-to-paragraph descriptions'],
-                ],
-              },
-              {
-                title: 'Scalable & Efficient Training Data',
-                papers: [
-                  ['VEGGIE', 'Editing-data synthesis pipeline'],
-                  ['SRDF', 'Self-refining data flywheel'],
-                  ['4D-LRM', 'Large-scale 4D training data'],
-                  ['Video-RTS', 'Only 3.6% of the training samples'],
-                ],
-              },
-            ],
-          },
+        title: 'Video Reasoning',
+        papers: [
+          ['STAR', 'Situated reasoning benchmark'],
+          ['SciVideoBench', 'Scientific video reasoning'],
+          ['Video-RTS', 'RL + test-time scaling'],
+          ['STORM', 'Latent spatial-temporal reasoning'],
+          ['VisionCoach', 'Grounded video reasoning, RL'],
+          ['GroundMoRe', 'Causal, sequential, counterfactual questions'],
         ],
       },
       {
-        id: 'model',
-        title: 'Model',
-        blurb: 'Architectures that unify perception, reasoning, and generation.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Modular & Any-Modality Architectures',
-                papers: [
-                  ['CREMA', 'Per-modality PEFT modules + fusion'],
-                  ['MEXA', 'Dynamic expert selection & aggregation'],
-                  ['SeViLA', 'Self-chained Localizer + Answerer'],
-                ],
-              },
-              {
-                title: 'Generative & 4D Models',
-                papers: [
-                  ['VEGGIE', 'MLLM + video diffusion'],
-                  ['RACCooN', 'Video-to-paragraph-to-video'],
-                  ['4D-LRM', 'Unified space-time representation'],
-                ],
-              },
-              {
-                title: 'Grounded & Latent Reasoning Models',
-                papers: [
-                  ['GroundMoRe', 'MoRA baseline: MLLM + SAM'],
-                  ['STORM', 'Bounded latent reasoning'],
-                  ['MoPRL', 'Motion-prior transformer'],
-                ],
-              },
-            ],
-          },
+        title: 'Long-Horizon Memory & Narrative',
+        papers: [
+          ['EgoMemReason', 'Week-long egocentric memory'],
+          ['MF2', 'Long movie narrative understanding'],
         ],
       },
       {
-        id: 'training',
-        title: 'Training',
-        blurb: 'Learning beyond standard supervision.',
-        parts: [
-          {
-            groups: [
-              {
-                title: 'Reinforcement Learning for Reasoning',
-                papers: [
-                  ['VisionCoach', 'RL + visual prompting, self-distilled'],
-                  ['Video-RTS', 'Pure RL, no SFT'],
-                  ['AVIC', 'AVIC-R: RL-trained imagination policy'],
-                  ['REMUL', 'Multi-listener RL for faithful CoT'],
-                ],
-              },
-              {
-                title: 'Modular & Parameter-Efficient Learning',
-                papers: [
-                  ['CREMA', 'Modality-sequential training'],
-                  ['SeViLA', 'PEFT + pseudo-label self-refinement'],
-                ],
-              },
-              {
-                title: 'Curriculum & Scaled Pretraining',
-                papers: [
-                  ['VEGGIE', 'Curriculum learning'],
-                  ['STORM', 'Two-stage latent training'],
-                  ['4D-LRM', 'Large-scale 4D pretraining'],
-                  ['SRDF', 'Generator–navigator co-training rounds'],
-                ],
-              },
-            ],
-          },
+        title: 'Spatial Reasoning & Imagination',
+        papers: [
+          ['AVIC', 'World-model imagination, RL'],
+          ['ImagiRep', 'Representations for imagined views'],
+          ['VideoCoS', 'Queries an executable world state'],
         ],
       },
       {
-        id: 'inference',
-        title: 'Inference & Evaluation',
-        blurb: 'Adaptive test-time computation, and benchmarks that measure real capability.',
-        parts: [
-          {
-            label: 'Inference',
-            groups: [
-              {
-                title: 'Adaptive Test-Time Scaling',
-                papers: [
-                  ['AVIC', 'When and how much to imagine'],
-                  ['Video-RTS', 'Sparse-to-dense video TTS'],
-                  ['VideoTree', 'Training-free, coarse-to-fine'],
-                ],
-              },
-              {
-                title: 'Training-Free Reasoning & Planning',
-                papers: [
-                  ['VideoCoS', 'Code agent reading and writing Blender scenes'],
-                  ['LLoVi', 'Training-free LLM reasoning'],
-                  ['MEXA', 'Training-free expert aggregation'],
-                  ['PTP', 'Prune frontiers, then plan'],
-                ],
-              },
-              {
-                title: 'Training-Free Generation Control',
-                papers: [
-                  ['SAFREE', 'Training-free safety guard'],
-                  ['Video-MSG', 'Planning + structured noise init'],
-                  ['IVA-0', 'Zero-shot motion decomposition'],
-                ],
-              },
-            ],
-          },
-          {
-            label: 'Evaluation',
-            groups: [
-              {
-                title: 'Understanding & Reasoning Benchmarks',
-                papers: [
-                  ['STAR', 'Situated reasoning'],
-                  ['GroundMoRe', 'Pixel-level motion reasoning'],
-                  ['SciVideoBench', 'Scientific video reasoning'],
-                  ['MF2', 'Long movie understanding'],
-                  ['EgoMemReason', 'Week-long egocentric memory'],
-                  ['ImagiRep', 'Representations for spatial imagination'],
-                ],
-              },
-              {
-                title: 'Agent & Generation Benchmarks',
-                papers: [
-                  ['Ego2Web', 'Egocentric video + web agents'],
-                  ['Ego2Act', 'Egocentric manipulation video generation'],
-                  ['3DCodeEdit', '3D program editing'],
-                  ['ImpasseBench', 'Coding agents knowing when to stop'],
-                  ['VEGGIE', 'Instructional video editing benchmark'],
-                ],
-              },
-            ],
-          },
+        title: 'General & Faithful Reasoning',
+        papers: [
+          ['MEXA', 'Multi-expert, any modality'],
+          ['REMUL', 'Faithful chain-of-thought'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'acting',
+    title: 'Agent–Environment Interaction',
+    blurb: 'Generating, editing, and acting in visual, embodied, and digital worlds.',
+    groups: [
+      {
+        title: 'Video Generation & Editing',
+        papers: [
+          ['VEGGIE', 'Instructional video editing'],
+          ['RACCooN', 'Remove, add, change video content'],
+          ['IVA-0', 'Controllable image-to-video'],
+          ['Video-MSG', 'Training-free T2V guidance'],
+          ['SAFREE', 'Safe image & video generation'],
+        ],
+      },
+      {
+        title: 'Embodied Navigation & World Simulation',
+        papers: [
+          ['SRDF', 'Language-guided navigation'],
+          ['PTP', 'Embodied QA exploration'],
+          ['Ego2Act', 'Goal-directed manipulation videos'],
+          ['AVIC', 'Embodied navigation (R2R)'],
+        ],
+      },
+      {
+        title: 'Web & Code Agents',
+        papers: [
+          ['VideoCoS', 'Code agent that edits and renders a scene program'],
+          ['Ego2Web', 'Egocentric video → web agent'],
+          ['3DCodeEdit', '3D program editing'],
+          ['ImpasseBench', 'Coding agents knowing when to stop'],
         ],
       },
     ],
   },
 ]
 
-export const aboutParagraphs = [
+/** The same papers by where in a model's lifecycle they contribute; the note says what each one adds there. */
+export const lifecycleStages: ResearchArea[] = [
+  {
+    id: 'data',
+    title: 'Data',
+    blurb: 'What the model sees and learns from.',
+    groups: [
+      {
+        title: 'Structured Video Representation',
+        papers: [
+          ['VideoCoS', 'Video codified into an executable scene program'],
+          ['VideoTree', 'Query-adaptive keyframe tree'],
+          ['LLoVi', 'Clip captions as LLM input'],
+          ['RACCooN', 'Structured video-to-paragraph descriptions'],
+        ],
+      },
+      {
+        title: 'Scalable & Efficient Training Data',
+        papers: [
+          ['VEGGIE', 'Editing-data synthesis pipeline'],
+          ['SRDF', 'Self-refining data flywheel'],
+          ['4D-LRM', 'Large-scale 4D training data'],
+          ['Video-RTS', 'Only 3.6% of the training samples'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'model',
+    title: 'Model',
+    blurb: 'Architectures that unify perception, reasoning, and generation.',
+    groups: [
+      {
+        title: 'Modular & Any-Modality Architectures',
+        papers: [
+          ['CREMA', 'Per-modality PEFT modules + fusion'],
+          ['MEXA', 'Dynamic expert selection & aggregation'],
+          ['SeViLA', 'Self-chained Localizer + Answerer'],
+        ],
+      },
+      {
+        title: 'Generative & 4D Models',
+        papers: [
+          ['VEGGIE', 'MLLM + video diffusion'],
+          ['RACCooN', 'Video-to-paragraph-to-video'],
+          ['4D-LRM', 'Unified space-time representation'],
+        ],
+      },
+      {
+        title: 'Grounded & Latent Reasoning Models',
+        papers: [
+          ['GroundMoRe', 'MoRA baseline: MLLM + SAM'],
+          ['STORM', 'Bounded latent reasoning'],
+          ['MoPRL', 'Motion-prior transformer'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'training',
+    title: 'Training',
+    blurb: 'Learning beyond standard supervision.',
+    groups: [
+      {
+        title: 'Reinforcement Learning for Reasoning',
+        papers: [
+          ['VisionCoach', 'RL + visual prompting, self-distilled'],
+          ['Video-RTS', 'Pure RL, no SFT'],
+          ['AVIC', 'AVIC-R: RL-trained imagination policy'],
+          ['REMUL', 'Multi-listener RL for faithful CoT'],
+        ],
+      },
+      {
+        title: 'Modular & Parameter-Efficient Learning',
+        papers: [
+          ['CREMA', 'Modality-sequential training'],
+          ['SeViLA', 'PEFT + pseudo-label self-refinement'],
+        ],
+      },
+      {
+        title: 'Curriculum & Scaled Pretraining',
+        papers: [
+          ['VEGGIE', 'Curriculum learning'],
+          ['STORM', 'Two-stage latent training'],
+          ['4D-LRM', 'Large-scale 4D pretraining'],
+          ['SRDF', 'Generator–navigator co-training rounds'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'inference',
+    title: 'Inference',
+    blurb: 'Adaptive computation and training-free control at test time.',
+    groups: [
+      {
+        title: 'Adaptive Test-Time Scaling',
+        papers: [
+          ['AVIC', 'When and how much to imagine'],
+          ['Video-RTS', 'Sparse-to-dense video TTS'],
+          ['VideoTree', 'Training-free, coarse-to-fine'],
+        ],
+      },
+      {
+        title: 'Training-Free Reasoning & Planning',
+        papers: [
+          ['VideoCoS', 'Code agent reading and writing Blender scenes'],
+          ['LLoVi', 'Training-free LLM reasoning'],
+          ['MEXA', 'Training-free expert aggregation'],
+          ['PTP', 'Prune frontiers, then plan'],
+        ],
+      },
+      {
+        title: 'Training-Free Generation Control',
+        papers: [
+          ['SAFREE', 'Training-free safety guard'],
+          ['Video-MSG', 'Planning + structured noise init'],
+          ['IVA-0', 'Zero-shot motion decomposition'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evaluation',
+    title: 'Evaluation',
+    blurb: 'Benchmarks that measure real capability.',
+    groups: [
+      {
+        title: 'Understanding & Reasoning Benchmarks',
+        papers: [
+          ['STAR', 'Situated reasoning'],
+          ['GroundMoRe', 'Pixel-level motion reasoning'],
+          ['SciVideoBench', 'Scientific video reasoning'],
+          ['MF2', 'Long movie understanding'],
+          ['EgoMemReason', 'Week-long egocentric memory'],
+          ['ImagiRep', 'Representations for spatial imagination'],
+        ],
+      },
+      {
+        title: 'Agent & Generation Benchmarks',
+        papers: [
+          ['Ego2Web', 'Egocentric video + web agents'],
+          ['Ego2Act', 'Egocentric manipulation video generation'],
+          ['3DCodeEdit', '3D program editing'],
+          ['ImpasseBench', 'Coding agents knowing when to stop'],
+          ['VEGGIE', 'Instructional video editing benchmark'],
+        ],
+      },
+    ],
+  },
+]
+
+/** About Me: a string is a paragraph, a nested array is a bulleted list. `**phrase**` is emphasised. */
+export const aboutParagraphs: (string | string[])[] = [
   `Hi, thanks for stopping by! I am now a final-year PhD student at MURGe-Lab (UNC-NLP Group) at the {{unc}} University of North Carolina, Chapel Hill, working with Prof. Mohit Bansal.`,
-  `Prior to joining UNC, I completed my undergraduate studies at {{sjtu}} Shanghai Jiao Tong University (SJTU) in 2022. I also work at/with {{ibm}} MIT-IBM Watson AI Lab (2021), {{amazon}} Amazon (2023), {{adobe}} Adobe Research (2024), and {{deepmind}} Google DeepMind (2025, 2026) with many amazing collaborators.`,
-  `I work on long-context multimodal understanding and generation: finding the moments that matter in long videos, reasoning over them, and editing or generating videos and 4D scenes. Recently I have been turning videos into code (video → code → video), so that agents can read, edit and simulate an executable world state instead of raw pixels. I also build web and code agents grounded in what they see, and use RL and test-time scaling to make multimodal models reason more reliably.`,
+  `I work on **multimodal and agentic AI**, with the goal of building scalable, controllable, and interpretable models and systems that can **perceive, reason, and act** in complex environments. My research spans diverse modalities, including video, images, audio, language, and code, and is guided by three fundamental questions.`,
+  [
+    `**Multimodal Perception** — How can agents integrate multimodal information to build structured and grounded representations of the world?`,
+    `**Long-Context Reasoning** — How can agents leverage memory, world models, and adaptive computation to reason over long horizons?`,
+    `**Agent–Environment Interaction** — How can agents use tools, learn from environmental feedback, and iteratively refine their actions to accomplish complex tasks?`,
+  ],
+  `Building on these questions, I develop methods for **long-form video understanding and generation**, omni-modal reasoning, **embodied and spatial reasoning**, instruction-guided video editing, **agentic visual and 3D coding**, and **multimodal web and coding agents**.`,
+  `My work spans the **full model development lifecycle**, from automated data curation and synthesis, model design and **post-training (SFT, RL, and distillation)**, to **test-time scaling**, agent systems, and execution-based evaluation.`,
 ]
 
 /** Inline org logos for About Me (`{{key}}` in aboutParagraphs). */
@@ -491,6 +448,12 @@ export const heroFocus = {
   ],
 }
 
+/**
+ * Archived: the Background section (education, industry, invited talks, service) is not shown.
+ * To bring it back, set this to false and add `{ id: 'background', label: 'Background' }` to NAV_ITEMS.
+ */
+export const backgroundArchived: boolean = true
+
 export const education: EducationItem[] = [
   {
     period: '2022.09 – Present',
@@ -506,17 +469,19 @@ export const education: EducationItem[] = [
   },
 ]
 
+/** The PhD position; the work timeline in About shows it under the internships. */
+export const researchAssistant: InternshipItem = {
+  period: '2022.09 – Present',
+  org: 'UNC Chapel Hill',
+  role: 'Research Assistant, MURGe-Lab',
+  logo: '/projects/unc_logo.png',
+}
+
 export const internships: InternshipItem[] = [
   { period: '2026.05 – 2026.08', org: 'Google DeepMind', role: 'Student Researcher', logo: '/projects/deepmind.png' },
   { period: '2025.05 – 2025.11', org: 'Google DeepMind', role: 'Student Researcher', logo: '/projects/deepmind.png' },
   { period: '2024.05 – 2025.03', org: 'Adobe Research', role: 'Research Scientist Intern', logo: '/projects/adobe.png' },
   { period: '2023.05 – 2023.11', org: 'Amazon', role: 'Research Scientist Intern', logo: '/projects/amazon.png' },
-  {
-    period: '2021',
-    org: 'MIT-IBM Watson AI Lab',
-    role: 'Research collaboration',
-    logo: '/projects/ibm_watson_ai_lab.jpg',
-  },
 ]
 
 export type Talk = {
@@ -1116,105 +1081,7 @@ const SELECTED_KEYWORDS: Record<(typeof SELECTED_WORK_TITLES)[number], string[]>
   ],
 }
 
-export type RoomObjectId =
-  | 'tv'
-  | 'camera'
-  | 'record'
-  | 'board'
-  | 'calendar'
-  | 'globe'
-  | 'chess'
-  | 'easel'
-  | 'robot'
-  | 'computer'
-
-/**
- * Objects in the interactive cabin, one per research topic of the capability view.
- * `topic` must match a group title there; the thought bubble lists that group's papers.
- * `blurb` is the hint shown on the object's button.
- */
-export const roomObjects: { id: RoomObjectId; name: string; blurb: string; topic: string }[] = [
-  {
-    id: 'tv',
-    name: 'The TV',
-    blurb: 'Hours of footage, a handful of frames that matter. It skims a long video and keeps only those.',
-    topic: 'Long-Video Evidence Selection',
-  },
-  {
-    id: 'camera',
-    name: 'The camera',
-    blurb: 'It finds what the question is about and follows it, frame by frame, down to the pixel.',
-    topic: 'Spatio-Temporal & Pixel Grounding',
-  },
-  {
-    id: 'record',
-    name: 'The record player',
-    blurb: 'Not everything is a picture. Sound, depth, 3D and time are signals a model should take in too.',
-    topic: 'Any-Modality & 4D Perception',
-  },
-  {
-    id: 'board',
-    name: 'The pin board',
-    blurb: 'Clues from different moments, tied together until they add up to an answer.',
-    topic: 'Video Reasoning',
-  },
-  {
-    id: 'calendar',
-    name: 'The calendar',
-    blurb: 'A week of first-person video is a memory problem: what happened, when, and in which order.',
-    topic: 'Long-Horizon Memory & Narrative',
-  },
-  {
-    id: 'globe',
-    name: 'The snow globe',
-    blurb: 'Picture the room from where the camera never stood. Click it to see the floor plan.',
-    topic: 'Spatial Reasoning & Imagination',
-  },
-  {
-    id: 'chess',
-    name: 'The chess board',
-    blurb: 'Reasoning that others can follow and check, one move after another.',
-    topic: 'General & Faithful Reasoning',
-  },
-  {
-    id: 'easel',
-    name: 'The easel',
-    blurb: 'Add a tree, change the sky, take out the sun: a scene edited by instruction. Click it again for the next edit.',
-    topic: 'Video Generation & Editing',
-  },
-  {
-    id: 'robot',
-    name: 'The robot',
-    blurb: 'It plans a route through a real space, then drives it.',
-    topic: 'Embodied Navigation & World Simulation',
-  },
-  {
-    id: 'computer',
-    name: 'The computer',
-    blurb: 'Agents that click, type and write code to get a task done.',
-    topic: 'Web & Code Agents',
-  },
-]
-
-export type RoomResidentId = 'me' | 'dog'
-
-/** Who lives in the room. They are not research topics; clicking them only says hello. */
-export const roomResidents: { id: RoomResidentId; label: string; name: string; blurb: string }[] = [
-  {
-    id: 'me',
-    label: 'Shoubin',
-    name: 'That’s me',
-    blurb: 'Hi, I’m Shoubin. Everything else in this cabin is something I work on.',
-  },
-  {
-    id: 'dog',
-    label: 'Piepie',
-    name: 'Piepie',
-    blurb: 'Piepie, a black Shiba. Not a research topic, just a very good dog.',
-  },
-]
-
-/** The same Selected Work papers by short name, drawn as filled tags in Research Interests. */
+/** The same Selected Work papers by short name, set in bold in Research Interests. */
 export const selectedResearchPapers: ResearchPaperName[] = ['SeViLA', 'CREMA', 'VEGGIE', 'Ego2Web', 'AVIC', 'VideoCoS']
 
 if (selectedResearchPapers.length !== SELECTED_WORK_TITLES.length) {

@@ -1,32 +1,18 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-} from 'react'
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
 import type {
   ProfileLink,
   ProfileLinkVariant,
   Publication,
   PublicationSubtopicId,
-  ResearchPaperName,
-  ResearchView,
 } from './data'
-import { RoomDemo } from './RoomDemo'
-import { ResearchIcon } from './ResearchIcon'
+import { ResearchInterests } from './ResearchInterests'
+import { WorkTimeline } from './WorkTimeline'
 import { NAV_ITEMS, SiteFooter, SiteHeader } from './SiteHeader'
 import {
   aboutLogos,
   aboutParagraphs,
-  researchPaperLinks,
-  researchViews,
-  selectedResearchPapers,
   allPublications,
+  backgroundArchived,
   education,
   heroFocus,
   internships,
@@ -265,144 +251,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
-/** Research Interests: one set of papers, switchable between two groupings. */
-function ResearchInterests() {
-  const [viewId, setViewId] = useState<ResearchView['id']>(researchViews[0].id)
-  /** Paper under the pointer; every copy of it in the current view is highlighted. */
-  const [linked, setLinked] = useState<ResearchPaperName | null>(null)
-  const activeIndex = Math.max(
-    0,
-    researchViews.findIndex((v) => v.id === viewId),
-  )
-  const view = researchViews[activeIndex]
-  const panelRef = useRef<HTMLDivElement>(null)
-
-  // A tip opens rightwards from its paper; flip it when that would run past the edge of the page.
-  useLayoutEffect(() => {
-    const edge = document.documentElement.clientWidth - 16
-    panelRef.current?.querySelectorAll<HTMLElement>('.paper-chips a.is-linked').forEach((chip) => {
-      chip.classList.toggle('tip-left', chip.getBoundingClientRect().left + 220 > edge)
-    })
-  }, [linked])
-
-  const onSwitchKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-    event.preventDefault()
-    const step = event.key === 'ArrowRight' ? 1 : -1
-    const next = researchViews[(activeIndex + step + researchViews.length) % researchViews.length]
-    setViewId(next.id)
-    document.getElementById(`interest-tab-${next.id}`)?.focus()
-  }
-
-  return (
-    <>
-      <div
-        className="view-switch"
-        role="tablist"
-        aria-label="Group research by"
-        data-active={activeIndex}
-        onKeyDown={onSwitchKey}
-      >
-        {researchViews.map((v) => (
-          <button
-            key={v.id}
-            id={`interest-tab-${v.id}`}
-            type="button"
-            role="tab"
-            aria-selected={v.id === viewId}
-            aria-controls="interest-panel"
-            tabIndex={v.id === viewId ? 0 : -1}
-            className="view-switch-option"
-            onClick={() => setViewId(v.id)}
-          >
-            <ResearchIcon name={v.id} />
-            <span>
-              <span className="view-switch-label">{v.label}</span>
-              <span className="view-switch-caption">{v.caption}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-      <div
-        key={view.id}
-        ref={panelRef}
-        id="interest-panel"
-        className="interest-panel"
-        role="tabpanel"
-        aria-labelledby={`interest-tab-${view.id}`}
-      >
-        <p className="view-note">
-          {view.note}{' '}
-          <span className="view-note-hint">Hover a paper to see what it adds; every stage it belongs to lights up.</span>
-        </p>
-        <div className="topic-legend">
-          <span aria-hidden>Stage</span>
-          <span aria-hidden>Research topic</span>
-          <span aria-hidden>Papers</span>
-          <span className="topic-legend-key">Selected work</span>
-        </div>
-        <ol className="stages">
-          {view.stages.map((stage, i) => (
-            <li key={stage.id} className={`stage stage--${stage.id}`} style={{ '--i': i } as CSSProperties}>
-              <header className="stage-head">
-                <span className="stage-icon">
-                  <ResearchIcon name={stage.id} />
-                </span>
-                <div>
-                  <h3 className="stage-title">{stage.title}</h3>
-                  <p className="stage-blurb">{stage.blurb}</p>
-                </div>
-              </header>
-              <div className="stage-body">
-                {stage.parts.map((part) => (
-                  <div key={part.label ?? stage.id}>
-                    {part.label ? (
-                      <p className="stage-part-label">
-                        <ResearchIcon name={part.label} />
-                        {part.label}
-                      </p>
-                    ) : null}
-                    <dl className="topic-list">
-                      {part.groups.map((group) => (
-                        <div key={group.title} className="topic-row">
-                          <dt className="topic-name">{group.title}</dt>
-                          <dd className="paper-chips">
-                            {group.papers.map(([name, detail]) => (
-                              <a
-                                key={name}
-                                href={researchPaperLinks[name] || undefined}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-tip={detail}
-                                aria-label={selectedResearchPapers.includes(name) ? `${name} (selected work)` : undefined}
-                                className={
-                                  [selectedResearchPapers.includes(name) && 'is-selected', name === linked && 'is-linked']
-                                    .filter(Boolean)
-                                    .join(' ') || undefined
-                                }
-                                onMouseEnter={() => setLinked(name)}
-                                onMouseLeave={() => setLinked(null)}
-                                onFocus={() => setLinked(name)}
-                                onBlur={() => setLinked(null)}
-                              >
-                                {name}
-                              </a>
-                            ))}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </>
-  )
-}
-
 function useActiveSection() {
   const [active, setActive] = useState<string>('about')
   useEffect(() => {
@@ -475,6 +323,15 @@ export default function App() {
         <section id="about" className="hero">
           <div className="hero-aside">
             <img className="hero-photo" src={profile.photo} alt={profile.photoAlt ?? profile.name} />
+            <p className="hero-notice">
+              <span aria-hidden>🚨 </span>
+              <strong>I am on the job market</strong>, looking for industry Research Scientist positions in Summer/Fall
+              2027. If you see a good fit and are interested in hiring, please reach out via{' '}
+              <a href="#contact" onClick={openEmail}>
+                email
+              </a>
+              .
+            </p>
             <div className="profile-links">
               {profile.links.map((link) => (
                 <ProfileLinkItem key={link.label} link={link} />
@@ -498,27 +355,25 @@ export default function App() {
               </a>
             </p>
 
-            <p className="hero-notice">
-              <span className="hero-notice-icon" aria-hidden>
-                🚨
-              </span>
-              <span>
-                <strong>I am on the job market</strong>, looking for industry Research Scientist positions in Summer/Fall
-                2027. If you see a good fit and are interested in hiring, please reach out via{' '}
-                <a href="#contact" onClick={openEmail}>
-                  email
-                </a>
-                .
-              </span>
-            </p>
-
             <div className="hero-prose">
-              {aboutParagraphs.map((paragraph, i) => (
-                <p key={i}>
-                  <MarkedText logos text={paragraph} />
-                </p>
-              ))}
+              {aboutParagraphs.map((paragraph, i) =>
+                Array.isArray(paragraph) ? (
+                  <ul key={i}>
+                    {paragraph.map((item) => (
+                      <li key={item}>
+                        <MarkedText logos text={item} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p key={i}>
+                    <MarkedText logos text={paragraph} />
+                  </p>
+                ),
+              )}
             </div>
+
+            <WorkTimeline />
 
 
           </div>
@@ -526,7 +381,6 @@ export default function App() {
 
         {/* ── Research interests ─────────────────────────── */}
         <Section id="interests" title="Research Interests">
-          <RoomDemo />
           <ResearchInterests />
         </Section>
 
@@ -697,72 +551,74 @@ export default function App() {
         </Section>
 
         {/* ── Background ─────────────────────────────────── */}
-        <Section id="background" title="Background">
-          <div className="bg-grid">
-            <div>
-              <h3 className="sub-heading">Education</h3>
-              <ul className="timeline">
-                {education.map((row) => (
-                  <li key={row.school}>
-                    {row.logo ? <img className="timeline-logo" src={row.logo} alt="" loading="lazy" /> : <span />}
-                    <div>
-                      <p className="timeline-title">{row.school}</p>
-                      <p className="timeline-detail">{row.degree}</p>
-                    </div>
-                    <time className="timeline-period">{row.period}</time>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="sub-heading">Industry</h3>
-              <ul className="timeline">
-                {internships.map((row) => (
-                  <li key={`${row.org}-${row.period}`}>
-                    {row.logo ? <img className="timeline-logo" src={row.logo} alt="" loading="lazy" /> : <span />}
-                    <div>
-                      <p className="timeline-title">{row.org}</p>
-                      <p className="timeline-detail">{row.role}</p>
-                    </div>
-                    <time className="timeline-period">{row.period}</time>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="bg-grid">
-            <div>
-              <h3 className="sub-heading">Invited talks</h3>
-              <ul className="plain-list">
-                {serviceAndTalk.talks.map((talk) => (
-                  <li key={`${talk.date}-${talk.venue}`}>
-                    <time>{talk.date}</time>
-                    <div>
-                      <span>{talk.venue}</span>
-                      {talk.host ? <p className="talk-host">{talk.host}</p> : null}
-                      {talk.title ? <p className="talk-title">{talk.title}</p> : null}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="sub-heading">Service</h3>
-              <div className="service">
-                {serviceAndTalk.reviewing.map((line) => {
-                  const [label, rest] = line.split(': ')
-                  return (
-                    <p key={line}>
-                      <span className="service-label">{label}</span>
-                      {rest}
-                    </p>
-                  )
-                })}
+        {backgroundArchived ? null : (
+          <Section id="background" title="Background">
+            <div className="bg-grid">
+              <div>
+                <h3 className="sub-heading">Education</h3>
+                <ul className="timeline">
+                  {education.map((row) => (
+                    <li key={row.school}>
+                      {row.logo ? <img className="timeline-logo" src={row.logo} alt="" loading="lazy" /> : <span />}
+                      <div>
+                        <p className="timeline-title">{row.school}</p>
+                        <p className="timeline-detail">{row.degree}</p>
+                      </div>
+                      <time className="timeline-period">{row.period}</time>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="sub-heading">Industry</h3>
+                <ul className="timeline">
+                  {internships.map((row) => (
+                    <li key={`${row.org}-${row.period}`}>
+                      {row.logo ? <img className="timeline-logo" src={row.logo} alt="" loading="lazy" /> : <span />}
+                      <div>
+                        <p className="timeline-title">{row.org}</p>
+                        <p className="timeline-detail">{row.role}</p>
+                      </div>
+                      <time className="timeline-period">{row.period}</time>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
-        </Section>
+
+            <div className="bg-grid">
+              <div>
+                <h3 className="sub-heading">Invited talks</h3>
+                <ul className="plain-list">
+                  {serviceAndTalk.talks.map((talk) => (
+                    <li key={`${talk.date}-${talk.venue}`}>
+                      <time>{talk.date}</time>
+                      <div>
+                        <span>{talk.venue}</span>
+                        {talk.host ? <p className="talk-host">{talk.host}</p> : null}
+                        {talk.title ? <p className="talk-title">{talk.title}</p> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="sub-heading">Service</h3>
+                <div className="service">
+                  {serviceAndTalk.reviewing.map((line) => {
+                    const [label, rest] = line.split(': ')
+                    return (
+                      <p key={line}>
+                        <span className="service-label">{label}</span>
+                        {rest}
+                      </p>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          </Section>
+        )}
       </main>
 
       <SiteFooter />
