@@ -406,7 +406,7 @@ export const lifecycleStages: ResearchArea[] = [
 
 /** About Me: a string is a paragraph, a nested array is a bulleted list. `**phrase**` is emphasised. */
 export const aboutParagraphs: (string | string[])[] = [
-  `Hi, thanks for stopping by! I am now a final-year PhD student at MURGe-Lab (UNC-NLP Group) at the {{unc}} University of North Carolina, Chapel Hill, working with Prof. Mohit Bansal.`,
+  `Hi, thanks for stopping by! I am now a final-year PhD student at MURGe-Lab (UNC-NLP Group) at the {{unc}} University of North Carolina, Chapel Hill, working with Prof. Mohit Bansal. Prior to joining UNC, I completed my undergraduate studies at {{sjtu}} Shanghai Jiao Tong University (SJTU) in 2022.`,
   `I work on **multimodal and agentic AI**, with the goal of building scalable, controllable, and interpretable models and systems that can **perceive, reason, and act** in complex environments. My research spans diverse modalities, including video, images, audio, language, and code, and is guided by three fundamental questions.`,
   [
     `**Multimodal Perception** — How can agents integrate multimodal information to build structured and grounded representations of the world?`,
