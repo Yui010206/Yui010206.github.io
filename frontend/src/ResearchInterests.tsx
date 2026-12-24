@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   lifecycleStages,
   researchPaperLinks,
+  researchPaperVenues,
   researchQuestions,
   selectedResearchPapers,
   type ResearchPaperRef,
@@ -90,7 +91,8 @@ export function ResearchInterests() {
                       {group.papers.map((paper) => (
                         <li key={paper[0]}>
                           <PaperLink paper={paper} />
-                          <span>{paper[1]}</span>
+                          <span className="lifecycle-venue">{researchPaperVenues[paper[0]]}</span>
+                          <p>{paper[1]}</p>
                         </li>
                       ))}
                     </ul>

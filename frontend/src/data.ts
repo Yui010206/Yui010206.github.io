@@ -413,8 +413,8 @@ export const aboutParagraphs: (string | string[])[] = [
     `**Long-Context Reasoning** — How can agents leverage memory, world models, and adaptive computation to reason over long horizons?`,
     `**Agent–Environment Interaction** — How can agents use tools, learn from environmental feedback, and iteratively refine their actions to accomplish complex tasks?`,
   ],
-  `Building on these questions, I develop methods for **long-form video understanding and generation**, omni-modal reasoning, **embodied and spatial reasoning**, instruction-guided video editing, **agentic visual and 3D coding**, and **multimodal web and coding agents**.`,
-  `My work spans the **full model development lifecycle**, from automated data curation and synthesis, model design and **post-training (SFT, RL, and distillation)**, to **test-time scaling**, agent systems, and execution-based evaluation.`,
+  `Building on these questions, I develop methods for long-form video understanding and generation, omni-modal reasoning, embodied and spatial reasoning, instruction-guided video editing, agentic visual and 3D coding, and multimodal web and coding agents.`,
+  `My work spans the full model development lifecycle, from automated data curation and synthesis, model design and post-training (SFT, RL, and distillation), to test-time scaling, agent systems, and execution-based evaluation.`,
 ]
 
 /** Inline org logos for About Me (`{{key}}` in aboutParagraphs). */
@@ -449,7 +449,7 @@ export const heroFocus = {
 }
 
 /**
- * Archived: the Background section (education, industry, invited talks, service) is not shown.
+ * Archived: the Background section (education and industry) is not shown.
  * To bring it back, set this to false and add `{ id: 'background', label: 'Background' }` to NAV_ITEMS.
  */
 export const backgroundArchived: boolean = true
@@ -515,7 +515,9 @@ export const serviceAndTalk = {
     { date: '2025.02', venue: 'Twelve Labs' },
     { date: '2024.06', venue: 'Google' },
   ] satisfies Talk[],
-  reviewing: [
+  /** `Label: details`, one line per kind of service. */
+  service: [
+    'Workshop organizer: 3rd Workshop on Multimodal Spatial Intelligence, CVPR 2027',
     'Conference reviewer: CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AISTATS, ARR (ACL, EMNLP, CoNLL, NAACL, EACL), AAAI, IJCAI',
     'Journal reviewer: IEEE TPAMI, IEEE TCSVT, IEEE TNNLS, IEEE TMM',
   ],
@@ -1036,6 +1038,32 @@ const publicationSource: Publication[] = publicationSourceRaw.map((p) => {
   return { ...p, subtopics }
 })
 
+/** How each short paper name starts (or appears in) its publication title, where the name itself is not in the title. */
+const RESEARCH_PAPER_TITLES: Partial<Record<ResearchPaperName, string>> = {
+  SeViLA: 'Self-Chained Image-Language Model',
+  LLoVi: 'A Simple LLM Framework for Long-Range Video',
+  GroundMoRe: 'Motion-Grounded Video Reasoning',
+  MoPRL: 'Regularity Learning via Explicit Distribution Modeling',
+  AVIC: 'When and How Much to Imagine',
+  ImagiRep: 'Representing the Unseen',
+  REMUL: 'Balancing Faithfulness and Performance',
+  'IVA-0': 'Zero-Shot Controllable Image-to-Video Animation',
+  'Video-MSG': 'Training-free Guidance in Text-to-Video',
+  SRDF: 'Bootstrapping Language-guided Navigation',
+  PTP: 'Prune-Then-Plan',
+  ImpasseBench: 'Knowing When to Stop',
+  'Video-RTS': 'VIDEO-RTS',
+}
+
+/** Venue of each paper in Research Interests, read from its publication entry so the two never disagree. */
+export const researchPaperVenues = Object.fromEntries(
+  (Object.keys(researchPaperLinks) as ResearchPaperName[]).map((name) => {
+    const matches = publicationSource.filter((p) => p.title.includes(RESEARCH_PAPER_TITLES[name] ?? name))
+    if (matches.length !== 1) throw new Error(`Expected one publication for "${name}", found ${matches.length}`)
+    return [name, matches[0].venue]
+  }),
+) as Record<ResearchPaperName, string>
+
 export const allPublications: Publication[] = [...publicationSource].sort((a, b) => {
   if (b.year !== a.year) return b.year - a.year
   if (a.pinned || b.pinned) return Number(!!b.pinned) - Number(!!a.pinned)
@@ -1108,6 +1136,7 @@ export type NewsItem = {
 }
 
 export const news: NewsItem[] = [
+  { date: '2026.12', venue: 'CVPR 2027', text: 'We are hosting the 3rd Workshop on Multimodal Spatial Intelligence.' },
   { date: '2026.12', venue: 'ICLR 2027', text: '2 papers accepted (Ego2Act and ImpasseBench).' },
   {
     date: '2026.11',

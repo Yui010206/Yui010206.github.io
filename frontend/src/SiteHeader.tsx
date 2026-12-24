@@ -3,6 +3,7 @@ export const NAV_ITEMS = [
   { id: 'interests', label: 'Research' },
   { id: 'news', label: 'News' },
   { id: 'publications', label: 'Publications' },
+  { id: 'service', label: 'Talks & Service' },
 ] as const
 
 type SiteHeaderProps = {

@@ -253,6 +253,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function useActiveSection() {
   const [active, setActive] = useState<string>('about')
+  /** The last section is too short to reach the top of the window, so the end of the page counts as being in it. */
+  const [atEnd, setAtEnd] = useState(false)
   useEffect(() => {
     const els = NAV_ITEMS.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[]
     const obs = new IntersectionObserver(
@@ -263,9 +265,17 @@ function useActiveSection() {
       { rootMargin: '-20% 0px -70% 0px' },
     )
     els.forEach((el) => obs.observe(el))
-    return () => obs.disconnect()
+    const onScroll = () => {
+      const root = document.documentElement
+      setAtEnd(window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 4)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      obs.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
-  return active
+  return atEnd ? NAV_ITEMS[NAV_ITEMS.length - 1].id : active
 }
 
 export default function App() {
@@ -585,40 +595,43 @@ export default function App() {
                 </ul>
               </div>
             </div>
-
-            <div className="bg-grid">
-              <div>
-                <h3 className="sub-heading">Invited talks</h3>
-                <ul className="plain-list">
-                  {serviceAndTalk.talks.map((talk) => (
-                    <li key={`${talk.date}-${talk.venue}`}>
-                      <time>{talk.date}</time>
-                      <div>
-                        <span>{talk.venue}</span>
-                        {talk.host ? <p className="talk-host">{talk.host}</p> : null}
-                        {talk.title ? <p className="talk-title">{talk.title}</p> : null}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="sub-heading">Service</h3>
-                <div className="service">
-                  {serviceAndTalk.reviewing.map((line) => {
-                    const [label, rest] = line.split(': ')
-                    return (
-                      <p key={line}>
-                        <span className="service-label">{label}</span>
-                        {rest}
-                      </p>
-                    )
-                  })}
-                </div>
-              </div>
-            </div>
           </Section>
         )}
+
+        {/* ── Talks and service ──────────────────────────── */}
+        <Section id="service" title="Talks & Service">
+          <div className="bg-grid">
+            <div>
+              <h3 className="sub-heading">Invited talks</h3>
+              <ul className="plain-list">
+                {serviceAndTalk.talks.map((talk) => (
+                  <li key={`${talk.date}-${talk.venue}`}>
+                    <time>{talk.date}</time>
+                    <div>
+                      <span>{talk.venue}</span>
+                      {talk.host ? <p className="talk-host">{talk.host}</p> : null}
+                      {talk.title ? <p className="talk-title">{talk.title}</p> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="sub-heading">Service</h3>
+              <div className="service">
+                {serviceAndTalk.service.map((line) => {
+                  const [label, rest] = line.split(': ')
+                  return (
+                    <p key={line}>
+                      <span className="service-label">{label}</span>
+                      {rest}
+                    </p>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </Section>
       </main>
 
       <SiteFooter />
